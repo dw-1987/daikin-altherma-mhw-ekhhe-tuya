@@ -1,9 +1,0 @@
-{
-  "name": "nl.dw1987.ekhhe",
-  "version": "0.1.1",
-  "main": "app.js",
-  "private": true,
-  "engines": {
-    "node": ">=16.0.0"
-  }
-}
