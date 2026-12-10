@@ -1,16 +1,7 @@
-# Step 2 – full Tuya MCU communication on CN22 (DRAFT, not yet verified).
+# Read-only example for an ESP32-C6 on CN22 (Tuya MCU protocol).
 # Needs a 3.3 V <-> 5 V level shifter between CN22 TX and the ESP RX.
-#
-# Wiring:
-#   CN22 5V  (pin 1) -> level shifter HV
-#   CN22 GND (pin 2) -> level shifter GND (HV side) and ESP GND
-#   CN22 TX  (pin 4) -> level shifter HV1   ;  LV1 -> ESP GPIO5 (RX)
-#   CN22 RX  (pin 3) -> ESP GPIO4 (TX), direct (3.3 V is fine for the unit)
-#   ESP 3V3          -> level shifter LV
-#
-# First run: check the log for "Product:" and the list of datapoints,
-# then map them below. Datapoint IDs are taken from the Ferroli EGEA LT
-# profile in make-all/tuya-local and still have to be confirmed on the Daikin.
+# Datapoints confirmed on an EKHHE200PCV37 with an M5StickC Plus2; the C6 pinout
+# below is the bench setup (see docs/wiring.md, step 2).
 
 esphome:
   name: ekhhe-cn22
@@ -49,37 +40,45 @@ uart:
     sequence:
       - lambda: UARTDebug::log_hex(direction, bytes, ' ');
 
+time:
+  - platform: sntp
+    id: klok
+
 tuya:
   uart_id: cn22
+  time_id: klok
 
-# --- read-only entities (expected datapoints, to be confirmed) ---
 sensor:
   - platform: tuya
-    name: "Water temperature"
+    name: "Water temperature upper"
     sensor_datapoint: 117
     unit_of_measurement: "°C"
     device_class: temperature
+    state_class: measurement
   - platform: tuya
     name: "Water temperature lower"
     sensor_datapoint: 118
     unit_of_measurement: "°C"
     device_class: temperature
+    state_class: measurement
   - platform: tuya
-    name: "Temperature DP3"
+    name: "Air inlet temperature"
     sensor_datapoint: 3
     unit_of_measurement: "°C"
     device_class: temperature
+    state_class: measurement
   - platform: tuya
-    name: "Target temperature"
+    name: "Set-point"
     sensor_datapoint: 2
     unit_of_measurement: "°C"
+  - platform: tuya
+    name: "Mode (0 auto, 1 eco, 2 boost, 3 holiday, 4 electric, 5 fan)"
+    sensor_datapoint: 4
+  - platform: tuya
+    name: "Fault code"
+    sensor_datapoint: 9
 
 binary_sensor:
   - platform: tuya
     name: "Power"
     sensor_datapoint: 1
-
-text_sensor:
-  - platform: tuya
-    name: "Work mode"
-    sensor_datapoint: 4
