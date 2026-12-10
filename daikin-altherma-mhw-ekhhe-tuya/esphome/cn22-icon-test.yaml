@@ -1,0 +1,80 @@
+# Step 1 – handshake test on CN22 (Wi-Fi card port), TX only.
+# The ESP acts as a Tuya Wi-Fi module and only SENDS (3.3 V into the unit's RX).
+# Watch the Wi-Fi icon on the unit's display while pressing the buttons.
+#
+# Wiring (CN22 silkscreen: 5V GND RX TX):
+#   CN22 GND -> ESP GND
+#   CN22 RX  -> ESP GPIO4
+#   CN22 TX  -> not connected (may be 5 V!)
+#   CN22 5V  -> not connected (power the ESP via USB)
+
+esphome:
+  name: ekhhe-cn22-icon-test
+  on_boot:
+    priority: -100
+    then:
+      - delay: 5s
+      - button.press: btn_hello
+
+esp32:
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+  hardware_uart: USB_SERIAL_JTAG
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+ota:
+  - platform: esphome
+web_server:
+  port: 80
+
+uart:
+  id: cn22
+  tx_pin: GPIO4
+  baud_rate: 9600
+  debug:
+    direction: TX
+    dummy_receiver: false
+    sequence:
+      - lambda: UARTDebug::log_hex(direction, bytes, ' ');
+
+# Tuya MCU frames: 55 AA <ver> <cmd> <len_hi> <len_lo> <data...> <checksum>
+button:
+  - platform: template
+    id: btn_hello
+    name: "1 Hello (heartbeat + product query)"
+    on_press:
+      - uart.write: { id: cn22, data: [0x55,0xAA,0x00,0x00,0x00,0x00,0xFF] }
+      - delay: 300ms
+      - uart.write: { id: cn22, data: [0x55,0xAA,0x00,0x01,0x00,0x00,0x00] }
+      - delay: 300ms
+      - uart.write: { id: cn22, data: [0x55,0xAA,0x00,0x02,0x00,0x00,0x01] }
+  - platform: template
+    name: "2 Wi-Fi icon fast blink (pairing)"
+    on_press:
+      - uart.write: { id: cn22, data: [0x55,0xAA,0x00,0x03,0x00,0x01,0x00,0x03] }
+  - platform: template
+    name: "3 Wi-Fi icon slow blink (AP mode)"
+    on_press:
+      - uart.write: { id: cn22, data: [0x55,0xAA,0x00,0x03,0x00,0x01,0x01,0x04] }
+  - platform: template
+    name: "4 Wi-Fi icon on (cloud connected)"
+    on_press:
+      - uart.write: { id: cn22, data: [0x55,0xAA,0x00,0x03,0x00,0x01,0x04,0x07] }
+  - platform: template
+    name: "5 Wi-Fi icon off (not connected)"
+    on_press:
+      - uart.write: { id: cn22, data: [0x55,0xAA,0x00,0x03,0x00,0x01,0x02,0x05] }
+
+interval:
+  - interval: 10s
+    then:
+      - uart.write: { id: cn22, data: [0x55,0xAA,0x00,0x00,0x00,0x00,0xFF] }
