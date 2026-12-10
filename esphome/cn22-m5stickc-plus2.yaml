@@ -4,6 +4,9 @@
 esphome:
   name: boiler-cn22
   friendly_name: boiler-cn22
+  project:
+    name: "dw-1987.daikin-ekhhe-cn22"
+    version: "0.1.2"
   on_boot:
     priority: 1000
     then:
@@ -35,6 +38,10 @@ captive_portal:
 
 web_server:
   port: 80
+  auth:
+    type: basic
+    username: homey
+    password: !secret web_password
 
 time:
   - platform: sntp
@@ -52,9 +59,9 @@ output:
 light:
   - platform: monochromatic
     output: backlight_pwm
-    name: "Scherm"
     id: scherm
-    restore_mode: RESTORE_DEFAULT_OFF
+    internal: true
+    restore_mode: ALWAYS_OFF
     default_transition_length: 0s
 
 spi:
@@ -121,6 +128,18 @@ button:
     name: "M5Stick uitzetten"
     on_press:
       - output.turn_off: power_hold
+  - platform: template
+    name: "Scherm aan (5 min)"
+    on_press:
+      - light.turn_on:
+          id: scherm
+          brightness: 50%
+      - delay: 5min
+      - light.turn_off: scherm
+  - platform: template
+    name: "Scherm uit"
+    on_press:
+      - light.turn_off: scherm
 
 # ---------- Bediening ----------
 switch:
@@ -241,6 +260,15 @@ binary_sensor:
     entity_category: diagnostic
 
 text_sensor:
+  - platform: version
+    name: "ESPHome-versie"
+    hide_timestamp: true
+    entity_category: diagnostic
+  - platform: template
+    name: "Config-versie"
+    lambda: return {"0.1.2"};
+    update_interval: 1h
+    entity_category: diagnostic
   - platform: tuya
     name: "Tijdband (raw)"
     sensor_datapoint: 116

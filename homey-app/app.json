@@ -1,0 +1,557 @@
+{
+  "id": "nl.dw1987.ekhhe",
+  "version": "0.1.2",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Daikin EKHHE Boiler",
+    "nl": "Daikin EKHHE Boiler"
+  },
+  "description": {
+    "en": "Local control of the Daikin Altherma M HW (EKHHE) via an ESPHome module on CN22",
+    "nl": "Lokale bediening van de Daikin Altherma M HW (EKHHE) via een ESPHome-module op CN22"
+  },
+  "category": [
+    "climate"
+  ],
+  "permissions": [],
+  "brandColor": "#0097E0",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Dave Welten"
+  },
+  "source": "https://github.com/dw-1987/daikin-altherma-mhw-ekhhe-tuya",
+  "capabilities": {
+    "boiler_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        {
+          "id": "AUTO",
+          "title": {
+            "en": "Auto",
+            "nl": "Automatisch"
+          }
+        },
+        {
+          "id": "ECO",
+          "title": {
+            "en": "Eco",
+            "nl": "ECO"
+          }
+        },
+        {
+          "id": "BOOST",
+          "title": {
+            "en": "Boost",
+            "nl": "Boost"
+          }
+        },
+        {
+          "id": "VAKANTIE",
+          "title": {
+            "en": "Holiday",
+            "nl": "Vakantie"
+          }
+        },
+        {
+          "id": "ELEKTRISCH",
+          "title": {
+            "en": "Electric",
+            "nl": "Elektrisch"
+          }
+        },
+        {
+          "id": "VENTILATIE",
+          "title": {
+            "en": "Fan",
+            "nl": "Ventilatie"
+          }
+        }
+      ],
+      "icon": "/assets/mode.svg"
+    },
+    "boiler_fault_code": {
+      "type": "number",
+      "title": {
+        "en": "Fault code",
+        "nl": "Storingscode"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "insights": true,
+      "icon": "/assets/fault.svg"
+    },
+    "boiler_offpeak": {
+      "type": "boolean",
+      "title": {
+        "en": "Off-peak function (P24)",
+        "nl": "Daltarief-functie (P24)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/offpeak.svg"
+    },
+    "boiler_pv": {
+      "type": "boolean",
+      "title": {
+        "en": "PV function (P23)",
+        "nl": "PV-functie (P23)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/pv.svg"
+    },
+    "boiler_holiday_days": {
+      "type": "number",
+      "title": {
+        "en": "Holiday days",
+        "nl": "Vakantiedagen"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "decimals": 0,
+      "units": {
+        "en": "d",
+        "nl": "d"
+      },
+      "icon": "/assets/holiday.svg"
+    }
+  },
+  "drivers": [
+    {
+      "id": "boiler",
+      "name": {
+        "en": "Heat pump water heater",
+        "nl": "Warmtepompboiler"
+      },
+      "class": "waterheater",
+      "capabilities": [
+        "onoff",
+        "measure_temperature",
+        "measure_temperature.lower",
+        "measure_temperature.air",
+        "target_temperature",
+        "boiler_mode",
+        "alarm_generic",
+        "boiler_fault_code",
+        "boiler_offpeak",
+        "boiler_pv",
+        "boiler_holiday_days",
+        "measure_signal_strength",
+        "measure_voltage"
+      ],
+      "capabilitiesOptions": {
+        "onoff": {
+          "title": {
+            "en": "Boiler on",
+            "nl": "Boiler aan"
+          }
+        },
+        "measure_temperature": {
+          "title": {
+            "en": "Water upper",
+            "nl": "Water boven"
+          }
+        },
+        "measure_temperature.lower": {
+          "title": {
+            "en": "Water lower",
+            "nl": "Water onder"
+          }
+        },
+        "measure_temperature.air": {
+          "title": {
+            "en": "Air inlet",
+            "nl": "Luchtinlaat"
+          }
+        },
+        "target_temperature": {
+          "title": {
+            "en": "Set-point",
+            "nl": "Setpoint"
+          },
+          "min": 38,
+          "max": 62,
+          "step": 1
+        },
+        "alarm_generic": {
+          "title": {
+            "en": "Fault",
+            "nl": "Storing"
+          }
+        },
+        "measure_voltage": {
+          "title": {
+            "en": "M5Stick battery",
+            "nl": "Accu M5Stick"
+          }
+        },
+        "measure_signal_strength": {
+          "title": {
+            "en": "Wi-Fi signal",
+            "nl": "Wifi-signaal"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/boiler/assets/images/small.png",
+        "large": "/drivers/boiler/assets/images/large.png",
+        "xlarge": "/drivers/boiler/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "start"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "label": {
+                "en": "Host or IP",
+                "nl": "Host of IP-adres"
+              },
+              "value": "boiler-cn22.local"
+            },
+            {
+              "id": "username",
+              "type": "text",
+              "label": {
+                "en": "Username",
+                "nl": "Gebruikersnaam"
+              },
+              "value": "homey"
+            },
+            {
+              "id": "password",
+              "type": "password",
+              "label": {
+                "en": "Password",
+                "nl": "Wachtwoord"
+              },
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": "info",
+          "type": "group",
+          "label": {
+            "en": "Information",
+            "nl": "Informatie"
+          },
+          "children": [
+            {
+              "id": "app_version",
+              "type": "label",
+              "label": {
+                "en": "App version",
+                "nl": "App-versie"
+              },
+              "value": ""
+            },
+            {
+              "id": "esp_version",
+              "type": "label",
+              "label": {
+                "en": "ESP config version",
+                "nl": "Config-versie ESP"
+              },
+              "value": ""
+            },
+            {
+              "id": "esphome_version",
+              "type": "label",
+              "label": {
+                "en": "ESPHome version",
+                "nl": "ESPHome-versie"
+              },
+              "value": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "triggers": [
+      {
+        "id": "boiler_mode_changed",
+        "title": {
+          "en": "Mode changed",
+          "nl": "Modus is veranderd"
+        },
+        "tokens": [
+          {
+            "name": "mode",
+            "type": "string",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus"
+            },
+            "example": "ECO"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=boiler"
+          }
+        ]
+      },
+      {
+        "id": "water_upper_changed",
+        "title": {
+          "en": "Upper water temperature changed",
+          "nl": "Watertemperatuur boven is veranderd"
+        },
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature",
+              "nl": "Temperatuur"
+            },
+            "example": 52
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=boiler"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "boiler_mode_is",
+        "title": {
+          "en": "Mode !{{is|is not}}",
+          "nl": "Modus !{{is|is niet}}"
+        },
+        "titleFormatted": {
+          "en": "Mode !{{is|is not}} [[mode]]",
+          "nl": "Modus !{{is|is niet}} [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=boiler"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus"
+            },
+            "values": [
+              {
+                "id": "AUTO",
+                "label": {
+                  "en": "Auto",
+                  "nl": "Automatisch"
+                }
+              },
+              {
+                "id": "ECO",
+                "label": {
+                  "en": "Eco",
+                  "nl": "ECO"
+                }
+              },
+              {
+                "id": "BOOST",
+                "label": {
+                  "en": "Boost",
+                  "nl": "Boost"
+                }
+              },
+              {
+                "id": "VAKANTIE",
+                "label": {
+                  "en": "Holiday",
+                  "nl": "Vakantie"
+                }
+              },
+              {
+                "id": "ELEKTRISCH",
+                "label": {
+                  "en": "Electric",
+                  "nl": "Elektrisch"
+                }
+              },
+              {
+                "id": "VENTILATIE",
+                "label": {
+                  "en": "Fan",
+                  "nl": "Ventilatie"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "water_upper_below",
+        "title": {
+          "en": "Upper water temperature !{{is|is not}} below",
+          "nl": "Watertemperatuur boven !{{is|is niet}} lager dan"
+        },
+        "titleFormatted": {
+          "en": "Upper water temperature !{{is|is not}} below [[temperature]] °C",
+          "nl": "Watertemperatuur boven !{{is|is niet}} lager dan [[temperature]] °C"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=boiler"
+          },
+          {
+            "type": "number",
+            "name": "temperature",
+            "title": {
+              "en": "Temperature",
+              "nl": "Temperatuur"
+            },
+            "min": 20,
+            "max": 75,
+            "step": 1,
+            "placeholder": {
+              "en": "50",
+              "nl": "50"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_boiler_mode",
+        "title": {
+          "en": "Set mode",
+          "nl": "Zet modus"
+        },
+        "titleFormatted": {
+          "en": "Set mode to [[mode]]",
+          "nl": "Zet modus op [[mode]]"
+        },
+        "hint": {
+          "en": "With off-peak function (P24) enabled the boiler may refuse other modes than ECO.",
+          "nl": "Met de daltarief-functie (P24) aan kan de boiler andere modi dan ECO weigeren."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=boiler"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "nl": "Modus"
+            },
+            "values": [
+              {
+                "id": "AUTO",
+                "label": {
+                  "en": "Auto",
+                  "nl": "Automatisch"
+                }
+              },
+              {
+                "id": "ECO",
+                "label": {
+                  "en": "Eco",
+                  "nl": "ECO"
+                }
+              },
+              {
+                "id": "BOOST",
+                "label": {
+                  "en": "Boost",
+                  "nl": "Boost"
+                }
+              },
+              {
+                "id": "VAKANTIE",
+                "label": {
+                  "en": "Holiday",
+                  "nl": "Vakantie"
+                }
+              },
+              {
+                "id": "ELEKTRISCH",
+                "label": {
+                  "en": "Electric",
+                  "nl": "Elektrisch"
+                }
+              },
+              {
+                "id": "VENTILATIE",
+                "label": {
+                  "en": "Fan",
+                  "nl": "Ventilatie"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "restart_esp",
+        "title": {
+          "en": "Restart the ESP module",
+          "nl": "Herstart de ESP-module"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=boiler"
+          }
+        ]
+      }
+    ]
+  }
+}

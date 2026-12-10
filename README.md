@@ -24,6 +24,18 @@ built-in `tuya` component.
 |---|---|---|---|
 | EKHHE200PCV37 | ✅ | ✅ all datapoints | ✅ on/off, set-point, mode, time band |
 
+### Tested with
+
+| Component | Version |
+|---|---|
+| Boiler | Daikin EKHHE200PCV37 (Tuya MCU reports `"v":"1.0.0"`) |
+| ESPHome | 2026.7.3 (framework `esp-idf`); config also validates on 2026.11.2 |
+| ESP board | M5StickC Plus2 (ESP32 rev 3.1); nanoESP32-C6 for the handshake test |
+| Homey | Homey Self-Hosted Server 13.6.0 |
+| Homey app | 0.1.2 (see [`homey-app/`](homey-app)) |
+
+Please open an issue with your model and versions if you try it on another unit.
+
 MCU product info reported by the unit:
 
 ```
@@ -81,6 +93,22 @@ See [docs/wiring.md](docs/wiring.md).
 | [`esphome/cn22-tuya-read.yaml`](esphome/cn22-tuya-read.yaml) | ESP32-C6 | Read-only example (pins as in wiring step 2) |
 
 Copy `esphome/secrets.example.yaml` to `secrets.yaml` and fill in your values.
+
+
+## Homey app
+
+[`homey-app/`](homey-app) contains a local Homey Pro / Self-Hosted app
+(SDK 3, Homey ≥ 12.2) that shows the boiler as a **water heater** with
+on/off, set-point, mode, upper/lower/air temperatures, fault state and flow cards
+("mode changed", "upper water temperature below …", "set mode to …").
+
+It talks to the ESPHome **web server** (Server-Sent Events + REST), so enable
+`web_server` with `auth` in the ESPHome config. Install with:
+
+```
+cd homey-app
+homey app install
+```
 
 ## Safety
 
